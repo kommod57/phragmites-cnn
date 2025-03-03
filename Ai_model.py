@@ -8,7 +8,7 @@ import os
 # import sys
 import re
 import numpy as np
-import cv2 # type: ignore
+import cv2
 from sklearn.model_selection import train_test_split # type: ignore
 import pandas as pd  # type: ignore
 from matplotlib import pyplot as plt # type: ignore
@@ -23,7 +23,8 @@ os.environ['TF_DISABLE_MKL'] = '1'
 # Force CPU computation with specific optimization
 os.environ["TF_CPU_COMPUTE"] = "1"
 
-preprocessed_images_file = "C:/Users/gibso/OneDrive/Desktop/Phragmites_research/Unet/code/preprocessed_images.txt"
+preprocessed_images_file = "C:/Users/gibso/OneDrive/Desktop/Phragmites_research/Organized_Unet/preprocessed_images.txt"
+mask_folder = "C:/Users/gibso/OneDrive/Desktop/Phragmites_research/Organized_Unet/masked_images"
 
 def create_mask_from_json(json_path, image_size):
     """Create binary mask from a JSON annotation file"""
@@ -35,7 +36,7 @@ def create_mask_from_json(json_path, image_size):
     for shape in data["shapes"]:
         points = np.array(shape["points"], dtype=np.int32) # Convert polygon to NumPy array
         points = points.reshape((-1,1,2))
-        cv2.fillPoly(mask, pts=[points], color=(255))  # Fill the polygon with white (255)
+        cv2.fillPoly(mask, pts=[points], color=(255,255,255))  # Fill the polygon with white (255)
 
     return mask / 255.0 # Normalize to [0, 1]
 
@@ -60,7 +61,7 @@ def load_images(image_dict, image_size=(1024, 1024)):
     images = []
     masks = []
 
-    mask_folder = r"C:/Users/gibso/OneDrive\Desktop/Phragmites_research/Unet/code/masked_images"
+    
 
     for image_id, image_path in image_dict.items():
         img = load_img(image_path, target_size=image_size)
@@ -164,8 +165,6 @@ class ImageDataGenerator(Sequence):
 
         return np.array(images, dtype=np.float32), np.array(masks, dtype=np.uint8)
 
-mask_folder = r"C:/Users/gibso/OneDrive\Desktop/Phragmites_research/Unet/code/masked_images"
-
 train_generator = ImageDataGenerator(image_dic, mask_folder, batch_size=2, image_size=(512, 512))
 val_generator = ImageDataGenerator(image_dic, mask_folder, batch_size=2, image_size=(512, 512))
 
@@ -177,7 +176,7 @@ history = model.fit(
 
 history_df = pd.DataFrame(history.history)
 
-history_df.to_csv('data_figures/training_history.csv', index=False)
+history_df.to_csv('C:/Users/gibso/OneDrive/Desktop/Phragmites_research/Organized_Unet/data_figures', index=False)
 
 plt.figure(figsize=(12,6))
 
