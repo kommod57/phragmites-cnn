@@ -3,42 +3,43 @@
 import json
 from keras.preprocessing.image import load_img, img_to_array # type: ignore
 # from PIL import Image, ImageOps 
-from keras import layers, models # type: ignore
+from tensorflow.keras import layers, models # type: ignore
 import os
 # import sys
 import re
-import numpy as np
-import cv2
+import numpy as np # type: ignore
+import cv2 # type: ignore
 from sklearn.model_selection import train_test_split # type: ignore
 import pandas as pd  # type: ignore
 from matplotlib import pyplot as plt # type: ignore
 from keras.utils import Sequence # type: ignore
 
-# Disable GPU usage
+# Disable GPU usage if applicable
 os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
 
-# Disable MKL optimization
+# Disable MKL optimization if applicable
 os.environ['TF_DISABLE_MKL'] = '1'
 
-# Force CPU computation with specific optimization
+# Force CPU computation with specific optimization if applicable
 os.environ["TF_CPU_COMPUTE"] = "1"
 
-preprocessed_images_file = "C:/Users/gibso/OneDrive/Desktop/Phragmites_research/Organized_Unet/preprocessed_images.txt"
-mask_folder = "C:/Users/gibso/OneDrive/Desktop/Phragmites_research/Organized_Unet/masked_images"
+# change these depending on the computer
+preprocessed_images_file = "C:/Users/kommod/.vscode/unet/preprocessed_images.txt"
+mask_folder = "C:/Users/kommod/.vscode/unet/masked_images"
 
 def create_mask_from_json(json_path, image_size):
     """Create binary mask from a JSON annotation file"""
     with open(json_path, 'r') as file:
         data = json.load(file)
 
-    mask = np.zeros((image_size[1], image_size[0]), dtype=np.uint8) # Start with empty mask
+    mask = np.zeros((image_size[1], image_size[0]), dtype=np.uint8)  # Start with empty mask
 
     for shape in data["shapes"]:
-        points = np.array(shape["points"], dtype=np.int32) # Convert polygon to NumPy array
-        points = points.reshape((-1,1,2))
-        cv2.fillPoly(mask, pts=[points], color=(255,255,255))  # Fill the polygon with white (255)
+        points = np.array(shape["points"], dtype=np.int32)  # Convert polygon to NumPy array
+        points = points.reshape((-1, 1, 2))
+        cv2.fillPoly(mask, pts=[points], color=(255, 255, 255))  # Fill the polygon with white (255)
 
-    return mask / 255.0 # Normalize to [0, 1]
+    return mask / 255.0  # Normalize to [0, 1]
 
 
 def process_images_into_dic(preprocessed_images_file):
@@ -74,6 +75,8 @@ def load_images(image_dict, image_size=(1024, 1024)):
         if os.path.exists(mask_path):
             mask_array = create_mask_from_json(mask_path, image_size)
             masks.append(mask_array)
+            # plt.imshow(mask_array)  # Display the color mask
+            # plt.show()
         else:
             print(f"Mask not found for {image_id}")
             masks.append(np.zeros((image_size[1], image_size[0]), dtype=np.float32))  # Empty mask if missing
@@ -88,7 +91,8 @@ X_train, X_test, y_train, y_test = train_test_split(images, masks, test_size=0.2
 
 
 def unet_model(input_size=(512, 512, 3)):
-    inputs = layers.Input(input_size)
+    inputs = layers.Input(shape=input_size)
+    print(type(inputs))
 
     # Downsampling
     conv1 = layers.Conv2D(64, 3, activation='relu', padding='same')(inputs)
@@ -133,8 +137,8 @@ def unet_model(input_size=(512, 512, 3)):
 
 model = unet_model(input_size=(512,512,3))
 
-# model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
-model.compile(optimizer='SGD', loss='binary_crossentropy', metrics=['accuracy'])
+optimizer = 'Adam' #Use Adam for learning rate of 0.0001 and SGD for learning rate of 0.001
+model.compile(optimizer=optimizer, loss='binary_crossentropy', metrics=['accuracy'])
 
 class ImageDataGenerator(Sequence):
     def __init__(self, image_dict, mask_folder, batch_size=1, image_size=(1024, 1024)):
@@ -168,15 +172,16 @@ class ImageDataGenerator(Sequence):
 train_generator = ImageDataGenerator(image_dic, mask_folder, batch_size=2, image_size=(512, 512))
 val_generator = ImageDataGenerator(image_dic, mask_folder, batch_size=2, image_size=(512, 512))
 
+epochs = 5
 history = model.fit(
-    train_generator, epochs=10, validation_data=val_generator
+    train_generator, epochs=epochs, validation_data=val_generator
     )
 
 
 
 history_df = pd.DataFrame(history.history)
 
-history_df.to_csv('C:/Users/gibso/OneDrive/Desktop/Phragmites_research/Organized_Unet/data_figures', index=False)
+history_df.to_csv('C:/Users/kommod/Desktop/data_figures/history_' +  str(epochs) + '_epochs_' + optimizer + '.csv', index=False)
 
 plt.figure(figsize=(12,6))
 
@@ -199,5 +204,6 @@ plt.legend()
 
 plt.tight_layout()
 
+
 # Save the figure
-plt.savefig('data_figures/training_plot.png')
+plt.savefig('C:/Users/kommod/Desktop/data_figures/training_plot_' + str(epochs) + '_epochs_' + optimizer + '.png')
