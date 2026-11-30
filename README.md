@@ -15,7 +15,7 @@ Produces a pixel-level mask of Phragmites in a drone image.
 - Results: 83-88% accuracy, average loss of 0.01
 
 ### VGG CNN (classification / heatmaps)
-Classifies image tiles in a 4x4 grid as Phragmites or not Phragmites and produces a heatmap showing where Phragmites was detected across a sample image. Quantitative metrics were not recorded for this model, so results are shown qualitatively below.
+Classifies image tiles as Phragmites or not Phragmites and produces a heatmap showing where Phragmites was detected across a sample image. Training is done by inputing images into patching.py and manually putting those images into folders that by the users judgment that tile shows phragmites, it doesnt show phragmites, or it shows a small amount of phragmites. Quantitative metrics were not recorded for this model, so results are shown qualitatively below.
 
 ## Example Results:
 ![VGG heatmap example](sampleVGGResults/heatmap_11_1024x1024.png)
