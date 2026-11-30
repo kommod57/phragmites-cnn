@@ -19,7 +19,7 @@ Classifies image tiles as Phragmites or not Phragmites and produces a heatmap sh
 
 ## Example Results
 ![VGG heatmap example](sampleVGGResults/heatmap_11_1024x1024.png)
-![Unet model demonstration](U-Net Training.pdf)
+![Unet model demonstration](U-Net%20Training.pdf)
 
 ## Workflow
 
