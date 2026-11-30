@@ -1,6 +1,6 @@
 """
 For the terminal:
-Copy and paste: python .venv/unet.py ".venv/drone_images.tsv" 17 1024 1024 3 1
+Copy and paste: python unet.py "drone_images.tsv" 35 1024 1024 3 1
 
 17: Refers to the picture file used (check the Images_library for available image identifiers).
 
@@ -22,7 +22,6 @@ If this value is 0: all of the images in our tsv file will be put through the un
 are 1024 1024 (which should be the same numbers in this scenario and preferably changed to 256 256 to help the unet model)
 """
 
-from keras import layers, models # type: ignore
 import sys
 from PIL import Image, ImageOps
 import matplotlib.pyplot as plt
@@ -42,6 +41,7 @@ with open(images_path, 'r') as image_library:
         line = line.rstrip('\n')
         line = re.split(r'\s+', line)
         image_dict[int(line[0])] = line[1]
+print(image_dict)
 
 operation_flag = sys.argv[1]
 
@@ -158,7 +158,7 @@ if image_size_settings == 1:
 
 elif image_size_settings == 0:
     # Directory to save the processed images
-    preprocessed_dir = './preprocessed_images_DRONE'
+    preprocessed_dir = './preprocessed_images_drone_images'
     if not os.path.exists(preprocessed_dir):
         os.makedirs(preprocessed_dir)
 
