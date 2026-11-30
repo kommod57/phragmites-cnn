@@ -19,7 +19,6 @@ Classifies image tiles in a 4x4 grid as Phragmites or not Phragmites and produce
 
 ## Example Results:
 ![VGG heatmap example](sampleVGGResults/heatmap_11_1024x1024.png)
-![An explanation of The Unet model]("Final Poster.pptx")
 
 ## Usage
 
