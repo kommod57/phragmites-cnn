@@ -143,10 +143,11 @@ def main():
             preds = np.append(preds, idx, axis=0)
         return preds
 
+    model.eval()
     preds = prediction(model, tloader)
     for path, pred in zip(test_image_paths, preds):
         with open("rankingclassification/tests.txt", "a") as file:
-            file.write(f"{path} -> {pred}")
+            file.write(f"{path} -> {pred}\n")
 
 if __name__ == "__main__":
     main()
