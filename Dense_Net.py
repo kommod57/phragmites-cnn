@@ -22,8 +22,7 @@ warnings.filterwarnings('ignore')
 
 
 def main():
-    path_data = "C:/Users/gibso/OneDrive/Desktop/Phragmites_research/rankingclassification"
-
+    path_data = "rankingclassification"
     device = "cpu"
     batch_size = 8
     epochs = 26
@@ -57,7 +56,7 @@ def main():
 
 
     #Dataset and loader
-    dataset_dir = "C:/Users/gibso/OneDrive/Desktop/Phragmites_research/rankingclassification/flattened_dataset"
+    dataset_dir = "rankingclassification/flattened_dataset"
 
 
 
@@ -146,7 +145,7 @@ def main():
 
     preds = prediction(model, tloader)
     for path, pred in zip(test_image_paths, preds):
-        with open("C:/Users/gibso/OneDrive/Desktop/Phragmites_research/rankingclassification/tests.txt", "a") as file:
+        with open("rankingclassification/tests.txt", "a") as file:
             file.write(f"{path} -> {pred}")
 
 if __name__ == "__main__":
