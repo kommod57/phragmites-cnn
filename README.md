@@ -1,21 +1,36 @@
-Phragmites-CNN
-This project contains models for detecting and segmenting Phragmites in Drone footage.
+# Phragmites-CNN
 
-Phragmites australis ssp. australis is rapidly invading North American wetlands, displacing native species and disrupting ecosystems.
-The model supports researchers and land managers by providing accurate data to monitor and manage Phragmites spread.
-Due to its abundance and ecological impact, Phragmites serves as a strong candidate for testing this identification method.
-The model aimed for 99% accuracy and <0.05 average loss per epoch to ensure reliable performance on similar imagery.
+Convolutional neural network models for detecting and segmenting *Phragmites australis* in drone imagery, developed in the Wood Ecology Lab at Brigham Young University.
 
-Models:
-A U-Net segmentation model With a batch size 16, 10 epochs, Adam optimizer, and 1024×1024 masked images, the model achieved 83–88% accuracy and an average loss of 0.01.
-A VGG CNN model...
+## Background
 
-Example Results:
-Can images be on an Md?
+*Phragmites australis* ssp. *australis* is rapidly invading North American wetlands, displacing native species and disrupting ecosystems. Drone imagery combined with automated detection could help researchers and land managers monitor its spread. This project explores that approach using imagery from Farmington Bay, Utah.
 
-Data note: 
-Only samples are included and the full dataset is from the Wood Ecology Lab.
+## Models
 
-Contact: 
-James Gibson 
-kommod57@gmail.com
+### U-Net (segmentation)
+Produces a pixel-level mask of Phragmites in a drone image.
+- Input: 1024x1024 masked images
+- Training: batch size 16, 10 epochs, Adam optimizer
+- Results: 83-88% accuracy, average loss of 0.01
+
+### VGG CNN (classification / heatmaps)
+Classifies image tiles in a 4x4 grid as Phragmites or not Phragmites and produces a heatmap showing where Phragmites was detected across a sample image. Quantitative metrics were not recorded for this model, so results are shown qualitatively below.
+
+## Example Results:
+![VGG heatmap example](sampleVGGResults/heatmap_11_1024x1024.png)
+![An explanation of The Unet model]("Final Poster.pptx")
+
+## Usage
+
+1. Install dependencies: `pip install -r requirements.txt`
+2. [Command to run U-Net on sample data]
+3. [Command to run VGG on sample data]
+
+## Data note
+
+Only sample images are included. The full dataset belongs to the Wood Ecology Lab, and samples are shared here for demonstration only.
+
+## Contact
+
+James Gibson | kommod57@gmail.com
